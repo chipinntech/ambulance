@@ -16,6 +16,8 @@ export default function App() {
 
   // User / Ambulance Current Location (Default: Central Accra near Danquah Circle)
   const [userLocation, setUserLocation] = useState([5.568, -0.185]);
+  const [isRealGps, setIsRealGps] = useState(false);
+  const [gpsStatus, setGpsStatus] = useState("detecting"); // "detecting", "active", "denied"
   const [targetHospital, setTargetHospital] = useState(null);
   const [activeReservation, setActiveReservation] = useState(null);
 
@@ -25,22 +27,53 @@ export default function App() {
 
   const mapTopRef = useRef(null);
 
+  const requestRealLocation = () => {
+    if (!navigator.geolocation) {
+      setGpsStatus("unsupported");
+      return;
+    }
+    setGpsStatus("detecting");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setUserLocation([pos.coords.latitude, pos.coords.longitude]);
+        setIsRealGps(true);
+        setGpsStatus("active");
+      },
+      (err) => {
+        console.warn("Geolocation warning:", err.message);
+        setGpsStatus("denied");
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 12000,
+        maximumAge: 0
+      }
+    );
+  };
+
   useEffect(() => {
     loadHospitalData();
-    // Try to get real browser GPS if available
+    requestRealLocation();
+
+    // Live continuous watch
+    let watchId = null;
     if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
+      watchId = navigator.geolocation.watchPosition(
         (pos) => {
-          if (pos.coords.latitude >= 4.5 && pos.coords.latitude <= 6.5) {
-            setUserLocation([pos.coords.latitude, pos.coords.longitude]);
-          }
+          setUserLocation([pos.coords.latitude, pos.coords.longitude]);
+          setIsRealGps(true);
+          setGpsStatus("active");
         },
-        () => {
-          setUserLocation([5.568, -0.185]);
-        },
-        { timeout: 5000 }
+        () => {},
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
       );
     }
+
+    return () => {
+      if (watchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(watchId);
+      }
+    };
   }, []);
 
   async function loadHospitalData() {
@@ -119,6 +152,9 @@ export default function App() {
                 {/* Top Part: Live Map of Your Location + Target Navigation HUD */}
                 <AmbulanceLocationMap
                   userLocation={userLocation}
+                  isRealGps={isRealGps}
+                  gpsStatus={gpsStatus}
+                  onRequestGps={requestRealLocation}
                   hospitals={hospitals}
                   targetHospital={targetHospital}
                   reservationInfo={activeReservation}

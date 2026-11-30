@@ -10,7 +10,8 @@ import {
   ExternalLink, 
   X, 
   Compass, 
-  ArrowRight
+  ArrowRight,
+  LocateFixed
 } from "lucide-react";
 import { fetchAmbulanceRoadRoute } from "../services/api";
 
@@ -127,6 +128,9 @@ function createGoogleHospitalPoiIcon(freeBeds) {
 
 export default function AmbulanceLocationMap({
   userLocation,
+  isRealGps = false,
+  gpsStatus = "detecting",
+  onRequestGps,
   hospitals,
   targetHospital,
   onClearTarget,
@@ -184,12 +188,43 @@ export default function AmbulanceLocationMap({
       {/* 1. Map Canvas - Completely Unblocked and Clear */}
       <div className="relative h-[300px] sm:h-[350px] w-full">
         {/* Subtle Top-Left Google Maps style status pill */}
-        <div className="absolute top-3 left-3 z-20 flex items-center space-x-1.5 bg-white/95 px-3 py-1.5 rounded-full shadow-md border border-slate-200 text-xs text-slate-800 pointer-events-none">
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse"></span>
+        <div className="absolute top-3 left-3 z-20 flex items-center space-x-1.5 bg-white/95 px-3 py-1.5 rounded-full shadow-md border border-slate-200 text-xs text-slate-800">
+          <span className={`w-2.5 h-2.5 rounded-full ${
+            targetHospital 
+              ? "bg-blue-600 animate-pulse" 
+              : (isRealGps ? "bg-emerald-500 animate-pulse" : (gpsStatus === "detecting" ? "bg-amber-500 animate-ping" : "bg-slate-400"))
+          }`}></span>
           <span className="font-bold text-[11px] text-slate-700">
-            {targetHospital ? "Navigating to Hospital" : "Your Ambulance Location"}
+            {targetHospital 
+              ? "Navigating to Hospital" 
+              : (isRealGps ? "Live GPS Active" : (gpsStatus === "detecting" ? "Acquiring GPS..." : "Accra Demo Mode"))}
           </span>
+          {!isRealGps && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onRequestGps && onRequestGps();
+              }}
+              className="ml-1 text-[10px] font-bold text-blue-600 hover:text-blue-800 cursor-pointer underline"
+            >
+              Use Real GPS
+            </button>
+          )}
         </div>
+
+        {/* Floating Google Maps Style "Locate Me" Button */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onRequestGps && onRequestGps();
+          }}
+          title="Center on My Real Device Location (GPS)"
+          className={`absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full bg-white shadow-md border border-slate-300 flex items-center justify-center transition-all active:scale-90 ${
+            isRealGps ? "text-blue-600 hover:bg-blue-50" : "text-slate-600 hover:bg-slate-100"
+          }`}
+        >
+          <LocateFixed className="w-4 h-4" />
+        </button>
 
         <MapContainer
           center={userLocation || [5.568, -0.185]}
@@ -211,8 +246,24 @@ export default function AmbulanceLocationMap({
             <Marker position={userLocation} icon={createGoogleBlueDotIcon()}>
               <Popup>
                 <div className="p-1 text-xs space-y-1">
-                  <div className="font-bold text-blue-700">Your Ambulance Location</div>
-                  <div className="text-slate-500 text-[10px]">Accra EMS Operational Grid</div>
+                  <div className="font-bold text-blue-700 flex items-center space-x-1">
+                    <span>Your Location</span>
+                    {isRealGps && <span className="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-bold">Real GPS</span>}
+                  </div>
+                  <div className="text-slate-500 text-[10px]">
+                    {isRealGps ? `GPS: ${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}` : "Default Demo Position (Central Accra)"}
+                  </div>
+                  {!isRealGps && (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onRequestGps && onRequestGps();
+                      }}
+                      className="mt-1 w-full py-1 px-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-[10px] font-bold"
+                    >
+                      Use My Real Device Location
+                    </button>
+                  )}
                 </div>
               </Popup>
             </Marker>
@@ -332,10 +383,10 @@ export default function AmbulanceLocationMap({
       ) : (
         <div className="px-4 py-2 bg-slate-50 text-[11px] text-slate-500 flex items-center justify-between">
           <div className="flex items-center space-x-1.5">
-            <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-            <span>Blue dot is your ambulance • Tap any hospital to route</span>
+            <span className={`w-2 h-2 rounded-full ${isRealGps ? "bg-emerald-500 animate-pulse" : "bg-blue-600"}`}></span>
+            <span>{isRealGps ? "Tracking your live device location" : "Showing Accra demo location • Tap 🎯 for Real GPS"}</span>
           </div>
-          <span className="text-slate-400">Accra EMS</span>
+          <span className="text-slate-400">{isRealGps ? "Live GPS" : "Accra EMS"}</span>
         </div>
       )}
     </div>
