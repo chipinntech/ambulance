@@ -1,0 +1,40 @@
+{
+  "model_type": "HistGradientBoosting Bed Forecaster (Ultra-Lightweight Production)",
+  "n_samples": 30576,
+  "r2_score": 0.8655,
+  "mean_absolute_error": 0.0368,
+  "root_mean_squared_error": 0.0489,
+  "accuracy_equivalent_pct": 96.32,
+  "model_size_kb": 124.3,
+  "feature_importances": {
+    "prev_7d_avg_occupancy": 0.8051,
+    "day_of_week": 0.1213,
+    "occupancy_rate": 0.0192,
+    "prev_day_occupancy": 0.0095,
+    "month": 0.0084,
+    "ward_cat": 0.007,
+    "prev_day_flow": 0.0065,
+    "winter_flu_factor": 0.0063,
+    "emergency_index": 0.0062,
+    "occupied_beds": 0.0059,
+    "hospital_cat": 0.0024,
+    "total_beds": 0.002,
+    "is_weekend": 0.0003
+  },
+  "feature_columns": [
+    "hospital_cat",
+    "ward_cat",
+    "total_beds",
+    "occupied_beds",
+    "occupancy_rate",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "winter_flu_factor",
+    "emergency_index",
+    "prev_day_occupancy",
+    "prev_7d_avg_occupancy",
+    "prev_day_flow"
+  ],
+  "trained_timestamp": "2026-11-30T19:27:55.366408"
+}

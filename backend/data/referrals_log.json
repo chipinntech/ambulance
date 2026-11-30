@@ -1,0 +1,34 @@
+[
+  {
+    "referral_id": "REF-GH801",
+    "timestamp": "2026-11-29T05:30:00.000000",
+    "patient_name": "Emergency Patient #102",
+    "patient_age": 54,
+    "urgency": "Critical",
+    "ward_required": "ICU",
+    "origin_hospital_id": "gh-ridge",
+    "origin_hospital_name": "Greater Accra Regional Hospital (Ridge Hospital)",
+    "target_hospital_id": "gh-ugmc",
+    "target_hospital_name": "University of Ghana Medical Centre (UGMC)",
+    "distance_km": 7.9,
+    "estimated_transit_minutes": 17,
+    "status": "Transferred",
+    "reason": "Ridge ICU at 100% capacity (No Bed Alert) - Transferred to UGMC Super ICU"
+  },
+  {
+    "referral_id": "REF-GH802",
+    "timestamp": "2026-11-29T06:05:00.000000",
+    "patient_name": "Trauma Patient #204",
+    "patient_age": 31,
+    "urgency": "Critical",
+    "ward_required": "ICU",
+    "origin_hospital_id": "gh-kbth",
+    "origin_hospital_name": "Korle Bu Teaching Hospital (KBTH)",
+    "target_hospital_id": "gh-37mil",
+    "target_hospital_name": "37 Military Hospital",
+    "distance_km": 7.4,
+    "estimated_transit_minutes": 16,
+    "status": "In Transit",
+    "reason": "Korle Bu ICU at 97% capacity (1 bed left) - Diverted to 37 Military Hospital"
+  }
+]
