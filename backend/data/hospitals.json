@@ -120,7 +120,7 @@
     "wards": {
       "ICU": {
         "total": 36,
-        "occupied": 17,
+        "occupied": 16,
         "staff_ratio": "1:1"
       },
       "Emergency": {
@@ -226,12 +226,12 @@
       },
       "Emergency": {
         "total": 20,
-        "occupied": 12,
+        "occupied": 11,
         "staff_ratio": "1:2"
       },
       "General Medicine": {
         "total": 55,
-        "occupied": 34,
+        "occupied": 33,
         "staff_ratio": "1:4"
       },
       "Pediatric": {
@@ -352,5 +352,355 @@
     },
     "country": "Ghana",
     "region": "Greater Accra"
+  },
+  {
+    "id": "gh-kath",
+    "name": "Komfo Anokye Teaching Hospital (KATH)",
+    "type": "National Tertiary Teaching & Major Trauma Center",
+    "lat": 6.698,
+    "lng": -1.6288,
+    "address": "Bantama Road, Bantama, Kumasi (AK-039-2211)",
+    "phone": "+233 32 202 2301",
+    "specialties": [
+      "Trauma & Orthopedics",
+      "Advanced Intensive Care",
+      "Cardiothoracic",
+      "Pediatric Surgery",
+      "Neurosurgery"
+    ],
+    "total_beds": 1200,
+    "wards": {
+      "ICU": {
+        "total": 28,
+        "occupied": 27,
+        "staff_ratio": "1:1"
+      },
+      "Emergency": {
+        "total": 55,
+        "occupied": 52,
+        "staff_ratio": "1:2"
+      },
+      "General Medicine": {
+        "total": 350,
+        "occupied": 310,
+        "staff_ratio": "1:5"
+      },
+      "Pediatric": {
+        "total": 90,
+        "occupied": 82,
+        "staff_ratio": "1:3"
+      },
+      "Surgical": {
+        "total": 120,
+        "occupied": 105,
+        "staff_ratio": "1:4"
+      },
+      "Maternity": {
+        "total": 80,
+        "occupied": 74,
+        "staff_ratio": "1:3"
+      }
+    },
+    "country": "Ghana",
+    "region": "Ashanti"
+  },
+  {
+    "id": "gh-knust",
+    "name": "KNUST Hospital (Tech Medical Centre)",
+    "type": "University & Regional Acute Referral Hospital",
+    "lat": 6.6745,
+    "lng": -1.567,
+    "address": "University Campus, Tech Junction, Kumasi (AK-484-9021)",
+    "phone": "+233 32 206 0324",
+    "specialties": [
+      "Emergency Medicine",
+      "Intensive Care",
+      "Pediatrics",
+      "General Surgery",
+      "Cardiology"
+    ],
+    "total_beds": 220,
+    "wards": {
+      "ICU": {
+        "total": 14,
+        "occupied": 6,
+        "staff_ratio": "1:1"
+      },
+      "Emergency": {
+        "total": 30,
+        "occupied": 18,
+        "staff_ratio": "1:2"
+      },
+      "General Medicine": {
+        "total": 80,
+        "occupied": 52,
+        "staff_ratio": "1:4"
+      },
+      "Pediatric": {
+        "total": 25,
+        "occupied": 14,
+        "staff_ratio": "1:3"
+      },
+      "Surgical": {
+        "total": 35,
+        "occupied": 21,
+        "staff_ratio": "1:3"
+      },
+      "Maternity": {
+        "total": 25,
+        "occupied": 15,
+        "staff_ratio": "1:2"
+      }
+    },
+    "country": "Ghana",
+    "region": "Ashanti"
+  },
+  {
+    "id": "gh-ksouth",
+    "name": "Kumasi South Hospital (Atonsu Agogo)",
+    "type": "Metropolitan Referral & Emergency Hospital",
+    "lat": 6.6575,
+    "lng": -1.5954,
+    "address": "Atonsu-Agogo Road, Asokwa Municipal, Kumasi (AK-231-1044)",
+    "phone": "+233 32 202 8841",
+    "specialties": [
+      "Emergency Care",
+      "Maternal Health",
+      "General Medicine",
+      "Pediatrics"
+    ],
+    "total_beds": 180,
+    "wards": {
+      "ICU": {
+        "total": 10,
+        "occupied": 4,
+        "staff_ratio": "1:1"
+      },
+      "Emergency": {
+        "total": 25,
+        "occupied": 15,
+        "staff_ratio": "1:2"
+      },
+      "General Medicine": {
+        "total": 65,
+        "occupied": 42,
+        "staff_ratio": "1:4"
+      },
+      "Pediatric": {
+        "total": 20,
+        "occupied": 11,
+        "staff_ratio": "1:3"
+      },
+      "Surgical": {
+        "total": 25,
+        "occupied": 14,
+        "staff_ratio": "1:3"
+      },
+      "Maternity": {
+        "total": 25,
+        "occupied": 16,
+        "staff_ratio": "1:2"
+      }
+    },
+    "country": "Ghana",
+    "region": "Ashanti"
+  },
+  {
+    "id": "gh-kwadaso-sda",
+    "name": "SDA Hospital (Kwadaso)",
+    "type": "Mission & Emergency Referral Hospital",
+    "lat": 6.6853,
+    "lng": -1.658,
+    "address": "Sunyani Road, Kwadaso, Kumasi (AK-112-4521)",
+    "phone": "+233 32 205 0122",
+    "specialties": [
+      "Trauma & Orthopedics",
+      "Emergency Ward",
+      "Surgery",
+      "Internal Medicine"
+    ],
+    "total_beds": 160,
+    "wards": {
+      "ICU": {
+        "total": 8,
+        "occupied": 3,
+        "staff_ratio": "1:1"
+      },
+      "Emergency": {
+        "total": 22,
+        "occupied": 14,
+        "staff_ratio": "1:2"
+      },
+      "General Medicine": {
+        "total": 60,
+        "occupied": 39,
+        "staff_ratio": "1:4"
+      },
+      "Pediatric": {
+        "total": 18,
+        "occupied": 9,
+        "staff_ratio": "1:3"
+      },
+      "Surgical": {
+        "total": 24,
+        "occupied": 13,
+        "staff_ratio": "1:3"
+      },
+      "Maternity": {
+        "total": 18,
+        "occupied": 10,
+        "staff_ratio": "1:2"
+      }
+    },
+    "country": "Ghana",
+    "region": "Ashanti"
+  },
+  {
+    "id": "gh-manhyia",
+    "name": "Manhyia District Hospital",
+    "type": "District Referral Hospital",
+    "lat": 6.7088,
+    "lng": -1.6145,
+    "address": "Manhyia Palace Link, Manhyia, Kumasi (AK-014-7782)",
+    "phone": "+233 32 202 4432",
+    "specialties": [
+      "Maternal & Child Health",
+      "Emergency Care",
+      "General Medicine"
+    ],
+    "total_beds": 150,
+    "wards": {
+      "ICU": {
+        "total": 8,
+        "occupied": 5,
+        "staff_ratio": "1:1"
+      },
+      "Emergency": {
+        "total": 24,
+        "occupied": 17,
+        "staff_ratio": "1:2"
+      },
+      "General Medicine": {
+        "total": 55,
+        "occupied": 38,
+        "staff_ratio": "1:4"
+      },
+      "Pediatric": {
+        "total": 22,
+        "occupied": 14,
+        "staff_ratio": "1:3"
+      },
+      "Surgical": {
+        "total": 18,
+        "occupied": 11,
+        "staff_ratio": "1:3"
+      },
+      "Maternity": {
+        "total": 23,
+        "occupied": 16,
+        "staff_ratio": "1:2"
+      }
+    },
+    "country": "Ghana",
+    "region": "Ashanti"
+  },
+  {
+    "id": "gh-suntreso",
+    "name": "Suntreso Government Hospital",
+    "type": "Municipal Acute & Emergency Hospital",
+    "lat": 6.7025,
+    "lng": -1.6435,
+    "address": "Western Bypass, North Suntreso, Kumasi (AK-072-5501)",
+    "phone": "+233 32 202 1290",
+    "specialties": [
+      "Emergency Care",
+      "Pediatrics",
+      "Maternity",
+      "Surgery"
+    ],
+    "total_beds": 140,
+    "wards": {
+      "ICU": {
+        "total": 6,
+        "occupied": 2,
+        "staff_ratio": "1:1"
+      },
+      "Emergency": {
+        "total": 20,
+        "occupied": 12,
+        "staff_ratio": "1:2"
+      },
+      "General Medicine": {
+        "total": 50,
+        "occupied": 32,
+        "staff_ratio": "1:4"
+      },
+      "Pediatric": {
+        "total": 16,
+        "occupied": 8,
+        "staff_ratio": "1:3"
+      },
+      "Surgical": {
+        "total": 18,
+        "occupied": 10,
+        "staff_ratio": "1:3"
+      },
+      "Maternity": {
+        "total": 20,
+        "occupied": 12,
+        "staff_ratio": "1:2"
+      }
+    },
+    "country": "Ghana",
+    "region": "Ashanti"
+  },
+  {
+    "id": "gh-tafo",
+    "name": "Tafo Municipal Hospital",
+    "type": "Municipal General & Emergency Hospital",
+    "lat": 6.7325,
+    "lng": -1.611,
+    "address": "Mampong Road, Old Tafo, Kumasi (AK-311-8902)",
+    "phone": "+233 32 203 1450",
+    "specialties": [
+      "Emergency Medicine",
+      "General Surgery",
+      "Maternity"
+    ],
+    "total_beds": 130,
+    "wards": {
+      "ICU": {
+        "total": 6,
+        "occupied": 3,
+        "staff_ratio": "1:1"
+      },
+      "Emergency": {
+        "total": 18,
+        "occupied": 11,
+        "staff_ratio": "1:2"
+      },
+      "General Medicine": {
+        "total": 45,
+        "occupied": 28,
+        "staff_ratio": "1:4"
+      },
+      "Pediatric": {
+        "total": 15,
+        "occupied": 7,
+        "staff_ratio": "1:3"
+      },
+      "Surgical": {
+        "total": 16,
+        "occupied": 9,
+        "staff_ratio": "1:3"
+      },
+      "Maternity": {
+        "total": 18,
+        "occupied": 11,
+        "staff_ratio": "1:2"
+      }
+    },
+    "country": "Ghana",
+    "region": "Ashanti"
   }
 ]

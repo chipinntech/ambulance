@@ -131,6 +131,7 @@ export default function AmbulanceLocationMap({
   isRealGps = false,
   gpsStatus = "detecting",
   onRequestGps,
+  onSelectRegion,
   hospitals,
   targetHospital,
   onClearTarget,
@@ -197,7 +198,7 @@ export default function AmbulanceLocationMap({
           <span className="font-bold text-[11px] text-slate-700">
             {targetHospital 
               ? "Navigating to Hospital" 
-              : (isRealGps ? "Live GPS Active" : (gpsStatus === "detecting" ? "Acquiring GPS..." : "Accra Demo Mode"))}
+              : (isRealGps ? "Live GPS Active" : (gpsStatus === "detecting" ? "Acquiring GPS..." : (Math.abs(userLocation[0] - 6.6885) < 0.3 ? "Kumasi EMS" : "Accra EMS")))}
           </span>
           {!isRealGps && (
             <button
@@ -207,9 +208,33 @@ export default function AmbulanceLocationMap({
               }}
               className="ml-1 text-[10px] font-bold text-blue-600 hover:text-blue-800 cursor-pointer underline"
             >
-              Use Real GPS
+              Real GPS
             </button>
           )}
+        </div>
+
+        {/* Top-Right Region Switcher: Kumasi vs Accra */}
+        <div className="absolute top-3 right-3 z-20 flex items-center bg-white/95 p-0.5 rounded-full shadow-md border border-slate-200 text-xs">
+          <button
+            onClick={() => onSelectRegion && onSelectRegion([6.6885, -1.6244])}
+            className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition-all ${
+              Math.abs(userLocation[0] - 6.6885) < 0.3
+                ? "bg-blue-600 text-white shadow-xs"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            Kumasi
+          </button>
+          <button
+            onClick={() => onSelectRegion && onSelectRegion([5.568, -0.185])}
+            className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition-all ${
+              Math.abs(userLocation[0] - 5.568) < 0.3
+                ? "bg-blue-600 text-white shadow-xs"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            Accra
+          </button>
         </div>
 
         {/* Floating Google Maps Style "Locate Me" Button */}
@@ -227,7 +252,7 @@ export default function AmbulanceLocationMap({
         </button>
 
         <MapContainer
-          center={userLocation || [5.568, -0.185]}
+          center={userLocation || [6.6885, -1.6244]}
           zoom={13}
           scrollWheelZoom={true}
           className="w-full h-full"
@@ -251,7 +276,7 @@ export default function AmbulanceLocationMap({
                     {isRealGps && <span className="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-bold">Real GPS</span>}
                   </div>
                   <div className="text-slate-500 text-[10px]">
-                    {isRealGps ? `GPS: ${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}` : "Default Demo Position (Central Accra)"}
+                    {isRealGps ? `GPS: ${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}` : (Math.abs(userLocation[0] - 6.6885) < 0.3 ? "Kumasi Central (Adum / Bantama)" : "Accra Central")}
                   </div>
                   {!isRealGps && (
                     <button
@@ -384,9 +409,9 @@ export default function AmbulanceLocationMap({
         <div className="px-4 py-2 bg-slate-50 text-[11px] text-slate-500 flex items-center justify-between">
           <div className="flex items-center space-x-1.5">
             <span className={`w-2 h-2 rounded-full ${isRealGps ? "bg-emerald-500 animate-pulse" : "bg-blue-600"}`}></span>
-            <span>{isRealGps ? "Tracking your live device location" : "Showing Accra demo location • Tap 🎯 for Real GPS"}</span>
+            <span>{isRealGps ? "Tracking your live device location" : `Showing ${Math.abs(userLocation[0] - 6.6885) < 0.3 ? "Kumasi" : "Accra"} hospitals • Tap 🎯 for Real GPS`}</span>
           </div>
-          <span className="text-slate-400">{isRealGps ? "Live GPS" : "Accra EMS"}</span>
+          <span className="text-slate-400 font-semibold">{Math.abs(userLocation[0] - 6.6885) < 0.3 ? "Kumasi EMS" : "Accra EMS"}</span>
         </div>
       )}
     </div>

@@ -14,8 +14,8 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // User / Ambulance Current Location (Default: Central Accra near Danquah Circle)
-  const [userLocation, setUserLocation] = useState([5.568, -0.185]);
+  // User / Ambulance Current Location (Default: Central Kumasi near Adum / Bantama)
+  const [userLocation, setUserLocation] = useState([6.6885, -1.6244]);
   const [isRealGps, setIsRealGps] = useState(false);
   const [gpsStatus, setGpsStatus] = useState("detecting"); // "detecting", "active", "denied"
   const [targetHospital, setTargetHospital] = useState(null);
@@ -26,6 +26,11 @@ export default function App() {
   const [selectedHospitalForModal, setSelectedHospitalForModal] = useState(null);
 
   const mapTopRef = useRef(null);
+
+  const handleSelectRegion = (coords) => {
+    setUserLocation(coords);
+    setIsRealGps(false);
+  };
 
   const requestRealLocation = () => {
     if (!navigator.geolocation) {
@@ -155,6 +160,7 @@ export default function App() {
                   isRealGps={isRealGps}
                   gpsStatus={gpsStatus}
                   onRequestGps={requestRealLocation}
+                  onSelectRegion={handleSelectRegion}
                   hospitals={hospitals}
                   targetHospital={targetHospital}
                   reservationInfo={activeReservation}
